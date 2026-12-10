@@ -427,6 +427,7 @@ const SMTP_PASSWORD = process.env.SMTP_APP_PASSWORD || process.env.GMAIL_APP_PAS
 const SMTP_SECURE = String(process.env.SMTP_SECURE || 'true') !== 'false';
 const SMTP_AUTH_NONE = String(process.env.SMTP_AUTH || '').toLowerCase() === 'none' || process.env.SMTP_NO_AUTH === '1';
 const SMTP_FROM = process.env.SMTP_FROM || SMTP_USER || 'volna@laptop-1007.alwaysdata.net';
+const BREVO_API_KEY = process.env.BREVO_API_KEY || process.env.SENDINBLUE_API_KEY || '';
 
 function b64utf8(s) { return Buffer.from(String(s), 'utf8').toString('base64'); }
 function b64Wrap76(s) { return String(s).replace(/.{76}/g, '$&\r\n').replace(/\r\n$/, ''); }
@@ -450,6 +451,23 @@ function renderVerificationEmailHtml(code) {
 </body></html>`;
 }
 
+/* Brevo Free (300 emails/day) over HTTPS API — best for Render Free where outbound SMTP is blocked. */
+async function sendViaBrevo(to, subject, text, html) {
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { accept: 'application/json', 'content-type': 'application/json', 'api-key': BREVO_API_KEY },
+    body: JSON.stringify({
+      sender: { name: 'Volna', email: sanitizeHeader(SMTP_FROM) },
+      to: [{ email: sanitizeHeader(to) }],
+      subject,
+      textContent: text,
+      htmlContent: html,
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`Brevo ${res.status}: ${data.message || data.code || 'send failed'}`.slice(0, 300));
+}
+
 async function sendVerificationEmail(to, code) {
   const subject = 'Код подтверждения Volna';
   const plain = [
@@ -460,6 +478,8 @@ async function sendVerificationEmail(to, code) {
     '',
   ].join('\n');
   const html = renderVerificationEmailHtml(code);
+
+  if (BREVO_API_KEY) { await sendViaBrevo(to, subject, plain, html); return; }
 
   const boundary = `=_Volna_${crypto.randomBytes(12).toString('hex')}`;
   const messageId = `<${crypto.randomUUID()}@volna.local>`;
@@ -647,7 +667,7 @@ app.post('/api/auth/request-code', async (req, res) => {
     } catch (err) {
       console.error(`[volna] email send failed for ${ident.value}:`, err?.message || err);
       db.prepare('DELETE FROM codes WHERE identifier = ?').run(ident.value);
-      return res.status(502).json({ error: 'Не удалось отправить письмо с кодом. Попробуйте ещё раз или выберите другой e-mail.', detail: { name: err?.name, message: err?.message, code: err?.code, errors: (err?.errors || []).map((e) => ({ name: e.name, message: e.message, code: e.code, errno: e.errno, syscall: e.syscall, address: e.address, port: e.port })).slice(0, 5) } });
+      return res.status(502).json({ error: 'Не удалось отправить письмо с кодом. Попробуйте ещё раз или выберите другой e-mail.' });
     }
     return res.json({ ok: true, exists: !!existing, kind: ident.kind });
   }
