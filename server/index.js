@@ -1,6 +1,7 @@
 import express from 'express';
 import http from 'node:http';
 import tls from 'node:tls';
+import net from 'node:net';
 import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -424,6 +425,7 @@ const SMTP_PORT = Number(process.env.SMTP_PORT || (SMTP_HOST ? 465 : 25));
 const SMTP_USER = process.env.SMTP_USER || process.env.GMAIL_USER || '';
 const SMTP_PASSWORD = process.env.SMTP_APP_PASSWORD || process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || '';
 const SMTP_SECURE = String(process.env.SMTP_SECURE || 'true') !== 'false';
+const SMTP_AUTH_NONE = String(process.env.SMTP_AUTH || '').toLowerCase() === 'none' || process.env.SMTP_NO_AUTH === '1';
 const SMTP_FROM = process.env.SMTP_FROM || SMTP_USER || 'volna@laptop-1007.alwaysdata.net';
 
 function b64utf8(s) { return Buffer.from(String(s), 'utf8').toString('base64'); }
@@ -484,10 +486,16 @@ async function sendVerificationEmail(to, code) {
   ].join('\r\n');
 
   if (SMTP_HOST) {
-    if (!SMTP_USER || !SMTP_PASSWORD) throw new Error('SMTP_HOST задан, но GMAIL_USER/SMTP_USER или GMAIL_APP_PASSWORD/SMTP_APP_PASSWORD не заданы');
-    await sendSmtpSmtps(message, SMTP_FROM, to, {
-      host: SMTP_HOST, port: SMTP_PORT, user: SMTP_USER, password: SMTP_PASSWORD, secure: SMTP_SECURE,
-    });
+    if (!SMTP_AUTH_NONE && (!SMTP_USER || !SMTP_PASSWORD)) throw new Error('SMTP_HOST задан, но GMAIL_USER/SMTP_USER или GMAIL_APP_PASSWORD/SMTP_APP_PASSWORD не заданы');
+    if (SMTP_SECURE) {
+      await sendSmtpSmtps(message, SMTP_FROM, to, {
+        host: SMTP_HOST, port: SMTP_PORT, user: SMTP_USER, password: SMTP_PASSWORD, secure: SMTP_SECURE, authNone: SMTP_AUTH_NONE,
+      });
+    } else {
+      await sendSmtpPlain(message, SMTP_FROM, to, {
+        host: SMTP_HOST, port: SMTP_PORT || 25, authNone: SMTP_AUTH_NONE, user: SMTP_USER, password: SMTP_PASSWORD,
+      });
+    }
   } else {
     await sendViaMsmtp(message, SMTP_FROM);
   }
@@ -509,6 +517,47 @@ function sendViaMsmtp(message, fromAddress) {
     ps.stdin.on('error', () => {}); // защита от EPIPE
     ps.stdin.write(message);
     ps.stdin.end();
+  });
+}
+
+/* Plain SMTP relay (port 25, optional auth). Used by alwaysdata SMTP relays / no-auth free relays. */
+function sendSmtpPlain(message, fromAddress, toAddress, opts) {
+  return new Promise((resolve, reject) => {
+    const socket = net.connect(opts.port || 25, opts.host);
+    socket.setTimeout(20000, () => { socket.destroy(new Error('SMTP timeout')); });
+    let buffer = ''; let pending = []; let failed = false;
+    function fail(err) { if (failed) return; failed = true; try { socket.destroy(); } catch {} for (const p of pending) p.reject(err); pending = []; reject(err); }
+    socket.on('error', fail);
+    socket.on('data', (d) => { buffer += d.toString('utf8'); flush(); });
+    socket.on('close', () => { if (!failed) fail(new Error('SMTP connection closed')); });
+    function extractReply() {
+      const re = /(?:^|\r\n)(\d{3}) ([^\r\n]*)\r\n/;
+      const m = buffer.match(re); if (!m) return null;
+      const lead = m[0].startsWith('\r\n') ? 2 : 0;
+      const consumed = m.index + lead + (m[0].length - lead);
+      return { code: Number(m[1]), text: m[2], rest: buffer.slice(consumed) };
+    }
+    function flush() { let r; while ((r = extractReply())) { buffer = r.rest; const p = pending.shift(); if (p) p.resolve(r); } }
+    function readReply() { return new Promise((res, rej) => pending.push({ resolve: res, reject: rej })); }
+    async function expect(command, codes, sensitive = false) { if (command !== null) socket.write(command + '\r\n'); const reply = await readReply(); if (!codes.includes(reply.code)) throw new Error(`SMTP ${reply.code}: ${reply.text}${sensitive ? '' : ` (${command || 'greeting'})`}`); return reply; }
+    (async () => {
+      await expect(null, [220]);
+      await expect(`EHLO ${sanitizeHeader(opts.host || 'volna.local').replace(/\s+/g, '-')}`, [250]);
+      if (!opts.authNone) {
+        const auth = Buffer.from(`\u0000${opts.user || ''}\u0000${opts.password || ''}`).toString('base64');
+        await expect(`AUTH PLAIN ${auth}`, [235], true);
+      }
+      await expect(`MAIL FROM:<${sanitizeHeader(fromAddress)}>`, [250]);
+      await expect(`RCPT TO:<${sanitizeHeader(toAddress)}>`, [250, 251]);
+      await expect('DATA', [354]);
+      const normalized = message.replace(/\r?\n/g, '\r\n').replace(/\r\n$/, '');
+      const dotStuffed = normalized.split('\r\n').map((line) => (line.startsWith('.') ? '.' + line : line)).join('\r\n');
+      socket.write(dotStuffed + '\r\n.\r\n');
+      const dataReply = await readReply();
+      if (![250].includes(dataReply.code)) throw new Error(`SMTP ${dataReply.code}: ${dataReply.text}`);
+      await expect('QUIT', [221, 250]).catch(() => {});
+      failed = true; socket.end(); resolve();
+    })().catch(fail);
   });
 }
 
