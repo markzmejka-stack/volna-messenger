@@ -647,7 +647,7 @@ app.post('/api/auth/request-code', async (req, res) => {
     } catch (err) {
       console.error(`[volna] email send failed for ${ident.value}:`, err?.message || err);
       db.prepare('DELETE FROM codes WHERE identifier = ?').run(ident.value);
-      return res.status(502).json({ error: 'Не удалось отправить письмо с кодом. Попробуйте ещё раз или выберите другой e-mail.' });
+      return res.status(502).json({ error: 'Не удалось отправить письмо с кодом. Попробуйте ещё раз или выберите другой e-mail.', detail: err?.message || String(err) });
     }
     return res.json({ ok: true, exists: !!existing, kind: ident.kind });
   }
