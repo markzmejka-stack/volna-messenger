@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#071012" />
+  <meta name="description" content="Volna — лёгкий мессенджер со сквозным шифрованием и голосовыми звонками" />
+  <title>Volna</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/logo-volna-wave.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/logo-volna-wave.png" />
+  <link rel="stylesheet" href="/fonts.css?v=5" />
+  <link rel="stylesheet" href="/fonts-lab.css?v=1" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
+  <link rel="stylesheet" href="/themes.css?v=3" />
+  <link rel="stylesheet" href="/themes-minimal.css?v=2" />
+  <link rel="stylesheet" href="/themes-wave.css?v=1" />
+  <script src="/js/theme-init.js?v=1"></script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5c.8-.3 1.7 0 2.2.8l1.6 2.5c.4.7.3 1.6-.3 2.2l-.9.9c.9 2 2.5 3.6 4.5 4.5l.9-.9c.6-.6 1.5-.7 2.2-.3l2.5 1.6c.8.5 1.1 1.4.8 2.2l-.9 2.1c-.4 1-1.4 1.6-2.5 1.5C11.4 20 4 12.6 3.1 6.9c-.1-1.1.5-2.1 1.5-2.5l2-.9z" fill="currentColor"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 10.5l6-3.5v10l-6-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12c0 4.4-4 8-9 8-1.1 0-2.2-.2-3.2-.5L4 21l1.4-3.7C4 16 3.5 14.1 3.5 12c0-4.4 3.9-8 8.7-8s8.8 3.6 8.8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.6-3.3 3.3-5.5 6.5-5.5s5.9 2.2 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 5.2A3.5 3.5 0 0 1 16 12M18.5 20c-.2-2-.9-3.7-2-4.9 2.9-.4 5.4 1.6 6 4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9c.2.6.8 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-attach" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 1 1-2.8-2.8l7.3-7.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l4.5 4.5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-doublecheck" viewBox="0 0 30 24"><path d="M2 12.5l4.5 4.5L16 7.5M11 12.5l4.5 4.5L28 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M9 5.5A3 3 0 0 1 15 6v5M9 9v3a3 3 0 0 0 4.6 2.5M5 11.5a7 7 0 0 0 10.5 6M19 11.5a7 7 0 0 1-.6 2.8M12 18.5V22M3 3l18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-hangup" viewBox="0 0 24 24"><path d="M3.2 13.4c4.2-4 13.4-4 17.6 0 .6.6.7 1.5.2 2.2l-1.6 2.2c-.4.6-1.2.8-1.9.5l-2.6-1.1c-.6-.3-1-.9-1-1.6v-1.2c-1.8-.6-3.6-.6-5.4 0v1.2c0 .7-.4 1.3-1 1.6l-2.6 1.1c-.7.3-1.5.1-1.9-.5L3 15.6c-.5-.7-.4-1.6.2-2.2z" fill="currentColor" transform="rotate(135 12 12)"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h9a7 7 0 0 1 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4.5-1L20 7.5 16.5 4 5 15.5 4 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="M4 20c0-2.1 1.2-3.6 3.2-3.6 1.7 0 2.7 1 2.7 2.4 0 1.1-.8 1.9-2 1.9H4z" fill="currentColor"/><path d="M9.2 16.8L18.6 4.4a1.9 1.9 0 0 1 2.8 2.8L8.8 17.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 18l5-5 4 4 2.5-2.5L20 19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-callin" viewBox="0 0 24 24"><path d="M20 4L9 15M9 8v7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-callout" viewBox="0 0 24 24"><path d="M4 20L15 9M15 16V9H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- AUTH -->
+  <section class="screen auth-screen" id="authScreen" data-screen="auth">
+    <div class="auth-wrap">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="/assets/logo-volna-wave.png" alt="Volna" style="width:100%;height:100%;object-fit:contain" />
+        </div>
+        <h1>VOLNA</h1>
+        <p>глубина общения</p>
+      </div>
+      <div class="glass auth-card" id="authCard"></div>
+      <p class="auth-note" id="authNote">Вход по российскому номеру или e-mail</p>
+    </div>
+  </section>
+
+  <!-- APP SHELL -->
+  <section class="screen app-screen" id="appScreen" data-screen="app" hidden>
+    <div class="shell glass-strong">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2 id="viewTitle">Чаты</h2>
+          <span class="sub" id="viewSub">в сети</span>
+        </div>
+        <div class="topbar-actions" id="topbarActions"></div>
+      </header>
+      <div class="view" id="view"></div>
+      <nav class="tabbar" id="tabbar">
+        <button class="tab active" data-tab="chats"><svg><use href="#i-chat"/></svg><span>Чаты</span><i class="dot" data-badge="chats"></i></button>
+        <button class="tab" data-tab="people"><svg><use href="#i-users"/></svg><span>Контакты</span></button>
+        <button class="tab" data-tab="channels"><svg><use href="#i-users"/></svg><span>Каналы</span></button>
+        <button class="tab" data-tab="calls"><svg><use href="#i-phone"/></svg><span>Звонки</span></button>
+        <button class="tab" data-tab="settings"><svg><use href="#i-settings"/></svg><span>Настройки</span></button>
+      </nav>
+      <button class="wave-fab" id="waveFab" aria-label="Новое сообщение"><svg><use href="#i-edit"/></svg></button>
+
+      <!-- CHAT SCREEN -->
+      <section class="chat-screen" id="chatScreen" aria-hidden="true">
+        <header class="chat-head glass-strong">
+          <button class="icon-btn" id="chatBack" aria-label="Назад"><svg><use href="#i-back"/></svg></button>
+          <div class="chat-peer" id="chatPeer">
+            <div class="avatar" id="chatAvatar"><span></span></div>
+            <div class="chat-peer-meta">
+              <strong id="chatName">—</strong>
+              <span id="chatStatus">в сети</span>
+            </div>
+          </div>
+          <button class="icon-btn call-btn" id="chatCall" aria-label="Позвонить"><svg><use href="#i-phone"/></svg></button>
+          <button class="icon-btn secret-verify" id="secretVerify" aria-label="Safety Number" title="Safety Number" hidden>🔐</button>
+        </header>
+        <div class="messages" id="messages"></div>
+        <button class="scroll-bottom" id="scrollBottom" hidden>↓</button>
+        <div class="composer glass-strong" id="composer">
+          <div class="reply-bar" id="replyBar" hidden>
+            <div class="reply-line"></div>
+            <div class="reply-text"><strong id="replyName"></strong><span id="replyText"></span></div>
+            <button class="icon-btn small" id="replyCancel"><svg><use href="#i-close"/></svg></button>
+          </div>
+          <div class="composer-row">
+            <button class="icon-btn" id="attachBtn" aria-label="Вложение"><svg><use href="#i-attach"/></svg></button>
+            <div class="input-wrap">
+              <textarea id="msgInput" rows="1" placeholder="Написать сообщение..." enterkeyhint="send" autocomplete="off"></textarea>
+              <div class="rec-state" id="recState" hidden><span class="rec-dot"></span><span id="recTime">0:00</span><span class="rec-hint">отпустите, чтобы отправить</span></div>
+            </div>
+            <button class="icon-btn emoji-btn" id="emojiBtn" aria-label="Эмодзи" title="Эмодзи">😊</button>
+            <button class="send-btn" id="sendBtn" aria-label="Отправить"><svg><use href="#i-send"/></svg></button>
+            <button class="mic-btn" id="micBtn" aria-label="Голосовое"><svg><use href="#i-mic"/></svg></button>
+          </div>
+        </div>
+        <div class="dropzone" id="dropzone"><span>Отпустите файл</span></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- CALL OVERLAY -->
+  <div class="call-overlay" id="callOverlay" hidden>
+    <div class="call-bg"></div>
+    <div class="call-inner">
+      <div class="call-tag" id="callTag">Исходящий звонок</div>
+      <div class="call-avatar-wrap">
+        <div class="call-rings"><i></i><i></i><i></i></div>
+        <div class="avatar xl" id="callAvatar"><span></span></div>
+      </div>
+      <h2 id="callName">—</h2>
+      <div class="call-status" id="callStatus">соединение…</div>
+      <div class="call-controls" id="callControls">
+        <button class="call-ctrl" id="muteBtn" aria-label="Микрофон"><svg><use href="#i-mic"/></svg><span>Микрофон</span></button>
+        <button class="call-ctrl hangup" id="hangupBtn" aria-label="Завершить"><svg><use href="#i-hangup"/></svg><span>Завершить</span></button>
+        <button class="call-ctrl" id="speakerBtn" aria-label="Динамик"><svg><use href="#i-speaker"/></svg><span>Динамик</span></button>
+      </div>
+      <div class="incoming-actions" id="incomingActions" hidden>
+        <button class="call-ctrl hangup" id="declineBtn"><svg><use href="#i-hangup"/></svg><span>Отклонить</span></button>
+        <button class="call-ctrl accept" id="acceptBtn"><svg><use href="#i-phone"/></svg><span>Ответить</span></button>
+      </div>
+      <audio id="remoteAudio" autoplay playsinline></audio>
+    </div>
+  </div>
+
+  <div class="sheet-wrap" id="sheetWrap" hidden>
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+    <div class="sheet glass-strong" id="sheet"></div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <input type="file" id="fileInput" hidden />
+  <input type="file" id="imageInput" accept="image/*" hidden />
+
+  <script type="module" src="/js/app.js?v=7"></script>
+</body>
+</html>
+

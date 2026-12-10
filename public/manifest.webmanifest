@@ -1,0 +1,20 @@
+{
+  "name": "Volna — мессенджер",
+  "short_name": "Volna",
+  "description": "Иммерсивный мессенджер с голосовыми звонками",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071012",
+  "theme_color": "#071012",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/assets/logo-volna-wave.png",
+      "sizes": "1774x887",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

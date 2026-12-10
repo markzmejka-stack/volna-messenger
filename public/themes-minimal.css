@@ -1,0 +1,134 @@
+/* ============================== 7. МИНИМАЛ ================================
+   Светлый минимализм: воздух, волосяные линии, монохром, ни одной тени.
+   ========================================================================== */
+html[data-theme="minimal"] {
+  color-scheme: light;
+  --bg: #f8f8f8; --bg-2: #f3f3f3;
+  --ink: #171717; --ink-soft: #2f2f2d; --muted: #6f6f6f; --muted-2: #8e8b8b;
+  --glass: #ffffff; --glass-2: #ffffff;
+  --stroke: rgba(0,0,0,.16); --stroke-soft: rgba(0,0,0,.1);
+  --a1: #171717; --a2: #171717; --a3: #171717;
+  --danger: #b3382a; --ok: #2f7d5b;
+  --r-lg: 12px; --r-md: 9px;
+  --shadow: none;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+html[data-theme="minimal"] .bg { background: #f8f8f8; }
+html[data-theme="minimal"] .bg::before {
+  background: radial-gradient(120% 60% at 50% -10%, #ffffff, transparent 60%);
+}
+html[data-theme="minimal"] .glass,
+html[data-theme="minimal"] .glass-strong { background: #ffffff; border-color: var(--stroke); }
+html[data-theme="minimal"] .shell { background: #f8f8f8; }
+html[data-theme="minimal"] .topbar-title h2 { font-weight: 700; letter-spacing: -.035em; font-size: 27px; }
+html[data-theme="minimal"] .topbar-title .sub { letter-spacing: .16em; text-transform: uppercase; font-size: 9px; color: #8e8b8b; }
+html[data-theme="minimal"] .brand h1 { font-weight: 700; letter-spacing: -.04em; font-size: 34px; color: #171717; }
+html[data-theme="minimal"] .brand p { letter-spacing: .3em; font-size: 8.5px; color: #8e8b8b; }
+html[data-theme="minimal"] .brand-mark { filter: grayscale(1) contrast(1.08); }
+html[data-theme="minimal"] .auth-card { background: #fff; border: 1px solid var(--stroke); border-radius: 24px; box-shadow: none; }
+html[data-theme="minimal"] .btn { background: #171717; color: #fff; border-radius: 10px; box-shadow: none; font-weight: 650; letter-spacing: .01em; }
+html[data-theme="minimal"] .btn.ghost { background: transparent; color: #171717; border: 1px solid var(--stroke); }
+html[data-theme="minimal"] .seg { background: #e9e8e8; border-color: #e9e8e8; border-radius: 10px; padding: 3px; }
+html[data-theme="minimal"] .seg button { border-radius: 8px; color: #6f6f6f; }
+html[data-theme="minimal"] .seg button.active { background: #fff; color: #171717; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+html[data-theme="minimal"] .field input,
+html[data-theme="minimal"] .field textarea,
+html[data-theme="minimal"] .searchbox input { background: #fff; border-color: var(--stroke); border-radius: 10px; color: #171717; }
+html[data-theme="minimal"] .field input:focus,
+html[data-theme="minimal"] .searchbox input:focus { border-color: #171717; box-shadow: 0 0 0 3px rgba(18,18,18,.07); }
+html[data-theme="minimal"] .field input::placeholder,
+html[data-theme="minimal"] .searchbox input::placeholder { color: #8e8b8b; }
+html[data-theme="minimal"] .icon-btn { background: #fff; border-color: var(--stroke); border-radius: 10px; color: #2f2f2d; }
+html[data-theme="minimal"] .icon-btn.accent { background: #171717; color: #fff; border-color: #171717; }
+html[data-theme="minimal"] .tabbar { background: #fff; border-color: var(--stroke); border-radius: 16px; box-shadow: none; }
+html[data-theme="minimal"] .tab { border-radius: 11px; color: #8e8b8b; font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; }
+html[data-theme="minimal"] .tab.active { background: #f3f3f3; color: #171717; }
+html[data-theme="minimal"] .tab.active svg { filter: none; }
+html[data-theme="minimal"] .row { border-radius: 12px; }
+html[data-theme="minimal"] .row:hover { background: #f3f3f3; }
+html[data-theme="minimal"] .row.unread { background: #f3f3f3; }
+html[data-theme="minimal"] .row-name { font-weight: 600; }
+html[data-theme="minimal"] .avatar[class*="c-"] { border-radius: 10px; background: color-mix(in srgb, var(--c1) 14%, #fff); border: 1px solid var(--stroke); }
+html[data-theme="minimal"] .avatar span { color: #2f2f2d; font-weight: 650; }
+html[data-theme="minimal"] .badge { background: #171717; color: #fff; box-shadow: none; border-radius: 999px; font-size: 10px; }
+html[data-theme="minimal"] .date-sep { background: transparent; border: 0; border-radius: 0; color: #8e8b8b; letter-spacing: .16em; text-transform: uppercase; font-size: 9px; }
+html[data-theme="minimal"] .bubble { background: #fff; border-color: #e9e8e8; border-radius: 16px 16px 16px 6px; color: #2f2f2d; box-shadow: none; }
+html[data-theme="minimal"] .msg.own .bubble { background: #171717; color: #fff; border-color: #171717; border-radius: 16px 16px 6px 16px; box-shadow: none; }
+html[data-theme="minimal"] .msg.own .bubble .txt-time { color: rgba(255,255,255,.55); }
+html[data-theme="minimal"] .msg.own .bubble.edited::after { color: rgba(255,255,255,.45); }
+html[data-theme="minimal"] .reply-quote { background: #f3f3f3; border-left: 2px solid #171717; }
+html[data-theme="minimal"] .msg.own .reply-quote { background: rgba(255,255,255,.12); border-left-color: rgba(255,255,255,.7); }
+html[data-theme="minimal"] .msg.own .reply-quote strong { color: #fff; }
+html[data-theme="minimal"] .msg.own .reply-quote span { color: rgba(255,255,255,.75); }
+html[data-theme="minimal"] .bubble .sender { color: #171717; font-weight: 700; }
+html[data-theme="minimal"] .bubble .text a { color: #171717; text-decoration: underline; text-underline-offset: 2px; }
+html[data-theme="minimal"] .composer { background: #fff; border: 1px solid var(--stroke); border-radius: 18px; box-shadow: none; }
+html[data-theme="minimal"] .composer textarea { color: #171717; }
+html[data-theme="minimal"] .send-btn { background: #171717; color: #fff; border-radius: 12px; box-shadow: none; }
+html[data-theme="minimal"] .mic-btn { background: transparent; border: 1px solid var(--stroke); border-radius: 12px; color: #2f2f2d; }
+html[data-theme="minimal"] .chat-screen { background: #f8f8f8; }
+html[data-theme="minimal"] .chat-head { background: rgba(255,255,255,.86); border-color: var(--stroke); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+html[data-theme="minimal"] .chat-peer-meta strong { font-weight: 650; letter-spacing: -.01em; }
+html[data-theme="minimal"] .chat-peer-meta span { color: #6f6f6f; }
+html[data-theme="minimal"] .reactions button { background: #fff; border-color: #e9e8e8; color: #2f2f2d; border-radius: 8px; }
+html[data-theme="minimal"] .reactions button.mine { border-color: #171717; background: #f3f3f3; }
+html[data-theme="minimal"] .sheet { background: #fff; border-color: var(--stroke); border-radius: 24px 24px 0 0; }
+html[data-theme="minimal"] .sheet-backdrop { background: rgba(18,18,18,.28); }
+html[data-theme="minimal"] .sheet-title { color: #8e8b8b; letter-spacing: .14em; }
+html[data-theme="minimal"] .sheet-item { border-radius: 10px; }
+html[data-theme="minimal"] .sheet-item:active { background: #f3f3f3; }
+html[data-theme="minimal"] .profile-card { background: #fff; border-color: var(--stroke); border-radius: 18px; box-shadow: none; }
+html[data-theme="minimal"] .profile-card .handle { color: #6f6f6f; }
+html[data-theme="minimal"] .list-card { border-radius: 16px; }
+html[data-theme="minimal"] .list-item { border-color: #f3f3f3; }
+html[data-theme="minimal"] .list-item:active { background: #f8f8f8; }
+html[data-theme="minimal"] .list-item .li-icon { background: #f3f3f3; color: #6f6f6f; border-radius: 9px; }
+html[data-theme="minimal"] .color-chip { border-radius: 7px; }
+html[data-theme="minimal"] .color-chip.active { border-color: #171717; box-shadow: 0 0 0 3px rgba(18,18,18,.12); }
+html[data-theme="minimal"] .call-bg { background: #f8f8f8; }
+html[data-theme="minimal"] .call-tag { background: #fff; border-color: var(--stroke); color: #6f6f6f; }
+html[data-theme="minimal"] .call-inner h2 { font-weight: 650; letter-spacing: -.03em; color: #171717; }
+html[data-theme="minimal"] .call-status { color: #6f6f6f; }
+html[data-theme="minimal"] .call-ctrl { color: #6f6f6f; }
+html[data-theme="minimal"] .call-ctrl svg { background: #fff; border-color: var(--stroke); color: #171717; }
+html[data-theme="minimal"] .call-ctrl.active svg { background: #171717; color: #fff; }
+html[data-theme="minimal"] .call-ctrl.hangup svg { background: #b3382a; border-color: #b3382a; color: #fff; }
+html[data-theme="minimal"] .call-ctrl.accept svg { background: #2f7d5b; border-color: #2f7d5b; color: #fff; }
+html[data-theme="minimal"] .call-rings i { border-color: rgba(18,18,18,.12); }
+html[data-theme="minimal"] .scroll-bottom { background: #fff; border-color: var(--stroke); color: #171717; }
+html[data-theme="minimal"] .dev-code { background: #f3f3f3; border-color: #f3f3f3; color: #2f7d5b; border-radius: 8px; }
+html[data-theme="minimal"] .toast { background: #171717; border-color: #171717; color: #fff; border-radius: 10px; }
+html[data-theme="minimal"] .typing-bubble i { background: #8e8b8b; }
+html[data-theme="minimal"] .theme-card { background: #fff; border-color: var(--stroke); }
+html[data-theme="minimal"] .theme-card.active { border-color: #171717; background: #f3f3f3; }
+
+/* ============================== Анимации (минимальный стиль) ============================== */
+html[data-theme="minimal"] .auth-card { animation: minIn .45s var(--ease) both; }
+html[data-theme="minimal"] .dev-code { animation: msgIn .3s var(--ease) both; }
+html[data-theme="minimal"] .msg { animation: msgIn .3s var(--ease) both; }
+html[data-theme="minimal"] .typing-bubble i { animation: typedot 1.2s infinite; }
+html[data-theme="minimal"] .voice .wave i { animation: wave 1s infinite ease-in-out; }
+html[data-theme="minimal"] .sheet { animation: sheetUp .34s var(--ease); }
+html[data-theme="minimal"] .toast { animation: toastIn .3s var(--ease) both; }
+html[data-theme="minimal"] .call-rings i { animation: ring 3s ease-out infinite; }
+@keyframes minIn { from { opacity: 0; transform: translateY(14px); } }
+html[data-theme="minimal"] .btn,
+html[data-theme="minimal"] .icon-btn,
+html[data-theme="minimal"] .tab,
+html[data-theme="minimal"] .sheet-item,
+html[data-theme="minimal"] .row { transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s var(--ease); }
+html[data-theme="minimal"] .btn:hover,
+html[data-theme="minimal"] .icon-btn:hover,
+html[data-theme="minimal"] .tab:hover,
+html[data-theme="minimal"] .sheet-item:hover { transform: translateY(-1px); }
+html[data-theme="minimal"] .btn:active,
+html[data-theme="minimal"] .icon-btn:active,
+html[data-theme="minimal"] .tab:active,
+html[data-theme="minimal"] .sheet-item:active { transform: translateY(0) scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="minimal"] .auth-card,
+  html[data-theme="minimal"] .dev-code,
+  html[data-theme="minimal"] .msg,
+  html[data-theme="minimal"] .sheet,
+  html[data-theme="minimal"] .toast { animation: none; }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "volna-messenger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Volna — минималистичный мессенджер со сквозным шифрованием и голосовыми звонками",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node scripts/seed.mjs",
+    "test": "node scripts/e2e.mjs",
+    "test:security": "node scripts/security-test.mjs",
+    "test:e2ee": "node scripts/e2ee-test.mjs",
+    "shots": "node scripts/lab-shots.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "cap:sync": "cap sync android",
+    "cap:build": "cap sync android && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "playwright": "^1.65.2"
+  }
+}
