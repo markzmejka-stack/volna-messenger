@@ -1076,13 +1076,20 @@ app.use((err, req, res, next) => {
 /* ---- http + ws ---- */
 
 const server = http.createServer(app);
+function rejectUpgrade(socket, status = 401, message = 'Unauthorized') {
+  try {
+    socket.write(`HTTP/1.1 ${status} ${message}\r\nConnection: close\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: ${Buffer.byteLength(message)}\r\n\r\n${message}`);
+  } catch {}
+  try { socket.destroy(); } catch {}
+}
+
 server.on('upgrade', (req, socket, head) => {
   const url = new URL(req.url, 'http://localhost');
-  if (url.pathname !== '/ws') return socket.destroy();
-  if (!originAllowed(req)) return socket.destroy();
+  if (url.pathname !== '/ws') return rejectUpgrade(socket, 404, 'Not Found');
+  if (!originAllowed(req)) return rejectUpgrade(socket, 403, 'Forbidden');
   const payload = verify(url.searchParams.get('token') || '');
   const user = payload?.uid ? getUser(payload.uid) : null;
-  if (!user) return socket.destroy();
+  if (!user) return rejectUpgrade(socket, 401, 'Unauthorized');
   wss.handleUpgrade(req, socket, head, (ws) => {
     ws.userId = user.id;
     wss.emit('connection', ws, req);
