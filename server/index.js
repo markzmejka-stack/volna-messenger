@@ -736,6 +736,33 @@ app.patch('/api/me', requireAuth, (req, res) => {
   res.json({ user: publicUser(updated) });
 });
 
+app.delete('/api/me', requireAuth, (req, res) => {
+  const id = req.user.id;
+  const phone = req.user.phone;
+  const email = req.user.email;
+  tx(() => {
+    const createdChats = db.prepare('SELECT id FROM chats WHERE created_by = ?').all(id).map((c) => c.id);
+    db.prepare('DELETE FROM reactions WHERE user_id = ?').run(id);
+    db.prepare('DELETE FROM reactions WHERE message_id IN (SELECT id FROM messages WHERE sender_id = ?)').run(id);
+    db.prepare('DELETE FROM messages WHERE sender_id = ?').run(id);
+    db.prepare('DELETE FROM calls WHERE caller_id = ? OR callee_id = ?').run(id, id);
+    db.prepare('DELETE FROM chat_members WHERE user_id = ?').run(id);
+    db.prepare('DELETE FROM secret_keys WHERE user_id = ?').run(id);
+    db.prepare('DELETE FROM secret_chats WHERE requested_by = ?').run(id);
+    for (const chatId of createdChats) {
+      db.prepare('DELETE FROM reactions WHERE message_id IN (SELECT id FROM messages WHERE chat_id = ?)').run(chatId);
+      db.prepare('DELETE FROM messages WHERE chat_id = ?').run(chatId);
+      db.prepare('DELETE FROM chat_members WHERE chat_id = ?').run(chatId);
+      db.prepare('DELETE FROM secret_chats WHERE chat_id = ?').run(chatId);
+      db.prepare('DELETE FROM chats WHERE id = ?').run(chatId);
+    }
+    if (phone) db.prepare('DELETE FROM codes WHERE identifier = ?').run(phone);
+    if (email) db.prepare('DELETE FROM codes WHERE identifier = ?').run(email);
+    db.prepare('DELETE FROM users WHERE id = ?').run(id);
+  });
+  res.json({ ok: true });
+});
+
 /* ---- users ---- */
 
 app.get('/api/users', requireAuth, (req, res) => {
