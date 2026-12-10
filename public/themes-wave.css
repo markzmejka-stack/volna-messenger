@@ -67,8 +67,28 @@ html[data-theme^="wave"] .tabbar .tab.active svg { transform: none; filter: none
 html[data-theme^="wave"] .tabbar .tab.active svg { color: var(--a1); }
 
 /* логотип + аватар */
-.wave-logo { display: flex; align-items: center; justify-content: center; width: 168px; height: 40px; margin: 4px auto 10px; }
-.wave-logo img { width: 100%; height: 100%; object-fit: contain; }
+.wave-logo {
+  display: flex; align-items: center; justify-content: center;
+  width: calc(100% - 16px); max-width: 100%; height: 38px; max-height: 42px;
+  margin: 4px auto 10px; padding: 0 8px; overflow: visible; box-sizing: border-box;
+}
+.wave-logo img,
+.wave-logo svg {
+  display: block; width: auto; max-width: 100%; height: auto; max-height: 100%;
+  object-fit: contain; flex-shrink: 1;
+}
+/* Fallback text logo */
+.wave-logo .logo-text,
+.wave-logo .wave-logo-text,
+.wave-logo span {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 18px; line-height: 1; font-weight: 800; letter-spacing: -.03em;
+  white-space: nowrap; color: var(--ink); max-width: 100%; overflow: visible;
+}
+.wave-logo .logo-icon,
+.wave-logo .wave-icon,
+.wave-logo .icon,
+.wave-logo .mark { width: 20px; height: 20px; flex-shrink: 0; }
 .wave-account { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--stroke); display: flex; align-items: center; gap: 8px; justify-content: center; }
 .wave-account .name { font-size: 11px; color: var(--muted); max-width: 54px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wave-account .avatar-wrap { flex: none; }
