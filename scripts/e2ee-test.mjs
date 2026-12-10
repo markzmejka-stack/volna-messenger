@@ -26,7 +26,7 @@ async function pageFor(user) {
     localStorage.setItem('volna.onboarded', '1');
   }, [user.token, user.user]);
   const page = await ctx.newPage();
-  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await page.goto(BASE + '/app', { waitUntil: 'networkidle' });
   await page.waitForSelector('#appScreen:not([hidden])');
   return { ctx, page };
 }

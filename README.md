@@ -36,7 +36,7 @@ npm start
 ## Где взять бесплатный сервер
 
 Подробная пошаговая инструкция со скриншотами шагов и systemd/Caddy-конфигами — в **[DEPLOY.md](DEPLOY.md)**.
-- Лендинг сайта: `/landing` (APK + кнопка «Перейти в веб-версию» + адаптивный макет телефон/ПК); файлы `landing/`. 
+- **Routing:** `/` — лендинг «Волна» + `/app` — веб-версия; `/landing` — алиас лендинга. `/downloads/volna.apk`, `/landing/assets/app-debug.apk`. Landing: градиенты `#3B82F6→#6366F1`, dark `#0B0D14`, navbar, hero, phone mockup, QR. Файлы `landing/`. 
 - Готовый деплой на alwaysdata Free уже работает: <https://laptop-1007.alwaysdata.net> (подтверждение e-mail; WSS-ограничение alwaysdata Free; см. DEPLOY.md).
 Коротко: **alwaysdata Free** (1 ГБ, Node, WebSocket, HTTPS, бесплатно навсегда) или
 **Oracle Cloud Always Free** (полный VPS). Есть готовый `Dockerfile` и `render.yaml`.

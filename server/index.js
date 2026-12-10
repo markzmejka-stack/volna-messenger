@@ -1057,10 +1057,15 @@ app.use('/uploads', (req, res, next) => {
   next();
 }, express.static(UPLOAD_DIR, { maxAge: '30d', immutable: true }));
 app.use('/landing', express.static(path.join(process.cwd(), 'landing'), { maxAge: DEV ? 0 : '1h', etag: !DEV }));
-app.use(express.static(path.join(process.cwd(), 'public'), { maxAge: DEV ? 0 : '1h', index: 'index.html', etag: !DEV }));
+
+/* Routing: `/` = landing, `/app` = web messenger. */
+app.get('/app', (req, res) => res.sendFile(path.join(process.cwd(), 'public', 'index.html')));
+app.use(express.static(path.join(process.cwd(), 'landing'), { maxAge: DEV ? 0 : '1h', index: 'index.html', etag: !DEV }));
+app.use(express.static(path.join(process.cwd(), 'public'), { maxAge: DEV ? 0 : '1h', index: false, etag: !DEV }));
 app.use((req, res, next) => {
-  if (req.method === 'GET' && !req.path.startsWith('/api')) return res.sendFile(path.join(process.cwd(), 'public', 'index.html'));
-  next();
+  if (req.method !== 'GET' || req.path.startsWith('/api')) return next();
+  if (req.path === '/app' || req.path.startsWith('/app/')) return res.sendFile(path.join(process.cwd(), 'public', 'index.html'));
+  return next();
 });
 app.use((err, req, res, next) => {
   console.error('[volna] error', err?.message || err);

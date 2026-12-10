@@ -17,7 +17,7 @@ async function check(name, fn) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-let testIpCounter = 1;
+let testIpCounter = Math.floor(Math.random() * 60000);
 async function api(pathname, body) {
   testIpCounter = (testIpCounter + 1) % 65000;
   const res = await fetch(BASE + pathname, {
@@ -83,12 +83,12 @@ watch(pageA, 'A'); watch(pageB, 'B');
 /* ------------------------------- auth screen ------------------------------- */
 const authCtx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'ru-RU' });
 const authPage = await authCtx.newPage();
-await authPage.goto(BASE, { waitUntil: 'networkidle' });
+await authPage.goto(BASE + '/app', { waitUntil: 'networkidle' });
 await authPage.waitForSelector('#identInput');
 await authPage.screenshot({ path: path.join(OUT, '01-auth.png') });
 ok('auth screen renders', '01-auth.png');
 
-await pageA.goto(BASE, { waitUntil: 'networkidle' });
+await pageA.goto(BASE + '/app', { waitUntil: 'networkidle' });
 await pageA.waitForSelector('#appScreen:not([hidden])');
 await pageA.waitForTimeout(600);
 await pageA.screenshot({ path: path.join(OUT, '02-chats.png') });
@@ -114,7 +114,7 @@ await check('search and create direct chat', async () => {
 });
 
 await check('B receives new chat', async () => {
-  await pageB.goto(BASE, { waitUntil: 'networkidle' });
+  await pageB.goto(BASE + '/app', { waitUntil: 'networkidle' });
   await pageB.waitForSelector('#appScreen:not([hidden])');
   const row = pageB.locator('.row', { hasText: 'Алексей' }).first();
   await row.waitFor({ timeout: 8000 });
@@ -261,7 +261,7 @@ await check('desktop layout renders in frame', async () => {
   }, [userA.token, userA.user]);
   const p = await ctx.newPage();
   watch(p, 'desktop');
-  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.goto(BASE + '/app', { waitUntil: 'networkidle' });
   await p.waitForSelector('#appScreen:not([hidden])');
   await p.locator('.row', { hasText: 'Марина' }).first().click();
   await p.waitForTimeout(900);
@@ -279,7 +279,7 @@ await check('native setup screen asks for server and connects', async () => {
     localStorage.setItem('volna.onboarded', '1');
   });
   const p = await nctx.newPage();
-  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.goto(BASE + '/app', { waitUntil: 'networkidle' });
   await p.waitForSelector('#srvInput', { timeout: 8000 });
   await p.fill('#srvInput', BASE);
   await p.click('#srvBtn');

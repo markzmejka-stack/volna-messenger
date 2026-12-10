@@ -1,30 +1,40 @@
-/* Small enhancements: APK availability + copy link + reduced motion. */
+/* Landing interactions: QR popup + copy + APK check + reduced-motion. */
+const APK_URL = new URL('/downloads/volna.apk', location.origin).href;
+const APK_PUBLIC_URL = new URL('/downloads/volna.apk', location.origin).href;
+
+document.getElementById('downloadApk')?.setAttribute('href', APK_PUBLIC_URL);
+document.getElementById('qrLink')?.setAttribute('href', APK_URL);
+
+const popup = document.getElementById('qrPopup');
+const qrImage = document.getElementById('qrImage');
+let returnFocus = null;
+
+function openQr() {
+  returnFocus = document.activeElement;
+  const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=${encodeURIComponent(APK_URL)}`;
+  if (qrImage) qrImage.src = qrSrc;
+  if (popup) popup.hidden = false;
+  document.getElementById('qrClose')?.focus();
+}
+function closeQr() {
+  if (popup) popup.hidden = true;
+  returnFocus?.focus?.();
+}
+
+document.getElementById('qrOpen')?.addEventListener('click', openQr);
+document.getElementById('qrClose')?.addEventListener('click', closeQr);
+popup?.addEventListener('click', (e) => { if (e.target === popup) closeQr(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && popup && !popup.hidden) closeQr(); });
+
+/* Copy link helper for share buttons, if added. */
+document.querySelectorAll('[data-copy-link]').forEach((b) => {
+  b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); } catch {} });
+});
+
+/* APK availability check. */
 (async () => {
-  const apkBtn = document.getElementById('downloadApk');
-  const apkBtn2 = document.querySelectorAll('a[download="Volna.apk"]');
-  const note = document.getElementById('heroNote');
-  const apkUrl = new URL('assets/app-debug.apk', location.href).href;
-
-  // Verify APK exists; show clear message if it doesn't.
-  try {
-    const res = await fetch(apkUrl, { method: 'HEAD' });
-    if (!res.ok) throw new Error('missing');
-  } catch {
-    if (note) note.textContent = 'APK пока не загружен рядом с сайтом. Перейдите в веб-версию или добавьте app-debug.apk.';
-    apkBtn?.setAttribute('aria-disabled', 'true');
-    apkBtn2.forEach((a) => a.setAttribute('aria-disabled', 'true'));
-  }
-
-  // Share current landing URL.
-  const share = document.createElement('button');
-  share.className = 'btn btn-ghost';
-  share.type = 'button';
-  share.textContent = 'Копировать ссылку';
-  share.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(location.href); share.textContent = 'Скопировано'; }
-    catch { share.textContent = location.href; }
-    setTimeout(() => { share.textContent = 'Копировать ссылку'; }, 1800);
-  });
-  const actions = document.querySelector('.hero-actions');
-  if (actions) actions.appendChild(share);
+  const btn = document.getElementById('downloadApk');
+  if (!btn) return;
+  try { const r = await fetch(APK_PUBLIC_URL, { method: 'HEAD' }); if (!r.ok) throw new Error('missing'); }
+  catch { /* file will still be shown; deployment may serve it after upload */ }
 })();

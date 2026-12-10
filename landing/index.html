@@ -3,118 +3,140 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Volna — мессенджер для телефона и ПК</title>
-  <meta name="description" content="Volna: минималистичный мессенджер со сквозным шифрованием, секретными чатами, звонками, группами и каналами. APK + веб-версия." />
-  <meta property="og:title" content="Volna — мессенджер для телефона и ПК" />
-  <meta property="og:description" content="Скачайте APK или перейдите в веб-версию. Тёмная и светлая темы, E2EE, звонки." />
+  <title>Волна — максимум возможностей для общения</title>
+  <meta name="description" content="Быстрый и лёгкий мессенджер Волна для общения, звонков и обмена файлами без лишних сложностей. Веб-версия + Android APK." />
+  <meta name="theme-color" content="#0B0D14" />
+  <meta property="og:title" content="Волна — максимум возможностей для общения" />
+  <meta property="og:description" content="Быстрый и лёгкий мессенджер для общения, звонков и обмена файлами. Открыть веб-версию или скачать Android APK." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/desktop.png" />
-  <link rel="icon" href="assets/logo-volna-wave.png" type="image/png" />
+  <meta property="og:image" content="assets/phone-onboarding.png" />
   <link rel="stylesheet" href="styles.css" />
   <script defer src="script.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Volna">
-      <span class="brand-mark" aria-hidden="true">
-        <img src="assets/logo-volna-wave.png" alt="Volna" />
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#6366F1"/>
+      </linearGradient>
+      <linearGradient id="textGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#3B82F6"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header class="navbar">
+    <a class="brand" href="/" aria-label="Волна">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0" fill="none" stroke="url(#waveGrad)" stroke-width="2.4" stroke-linecap="round"/></svg>
       </span>
-      <span>Volna</span>
+      <span class="brand-name">Волна</span>
     </a>
-    <nav aria-label="Основная навигация">
-      <a href="#features">Возможности</a>
-      <a href="#platforms">Платформы</a>
-      <a href="#privacy">Приватность</a>
-      <a href="#faq">FAQ</a>
+    <nav class="nav-links" aria-label="Навигация">
+      <a href="#about">О приложении</a>
+      <a href="#security">Безопасность</a>
+      <a href="#download">Скачать APK</a>
     </nav>
-    <a class="header-cta" href="/">Открыть веб</a>
+    <a class="nav-cta" href="/app">Открыть веб-версию</a>
   </header>
 
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
+  <main>
+    <section class="hero" id="top">
       <div class="hero-copy">
-        <p class="eyebrow">Мессенджер для телефона и ПК</p>
-        <h1 id="hero-title">Общение в одной минимальной волне.</h1>
-        <p class="lead">
-          Чистый чат для Android и браузера: секретные чаты, звонки, группы, каналы, приватность.
-          Тёмная тема по умолчанию + светлый режим. Никакого лишнего.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" id="downloadApk" href="assets/app-debug.apk" download="Volna.apk">
+        <h1>
+          <span class="h1-grad">Максимум возможностей</span>
+          <span class="h1-white">для свободного</span>
+          <span class="h1-white">общения</span>
+        </h1>
+        <p class="lead">Быстрый и лёгкий мессенджер для общения, звонков и обмена файлами без лишних сложностей.</p>
+
+        <div class="hero-actions" id="download">
+          <a class="btn btn-primary" href="/app">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            Открыть веб-версию
+          </a>
+          <a class="btn btn-secondary" id="downloadApk" href="/downloads/volna.apk" download="volna.apk">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Скачать APK
+            <span>Скачать APK <small>Android • v1.0</small></span>
           </a>
-          <a class="btn btn-ghost" id="openWeb" href="/">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Перейти в веб-версию
-          </a>
+          <button class="qr-btn" id="qrOpen" type="button" aria-label="QR-код для быстрого скачивания APK на телефон" title="QR-код">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14h3v3h-3zM17 17h3v3h-3zM14 20h3M20 14v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
         </div>
-        <p class="hero-note" id="heroNote">Для ПК откройте веб-версию. Для Android скачайте APK. APK-файл рядом: <code>assets/app-debug.apk</code>.</p>
-        <ul class="pills" aria-label="Ключевые особенности">
-          <li>E2EE</li><li>Secret chat</li><li>Dark + light</li><li>Голосовые звонки</li><li>Группы + каналы</li>
-        </ul>
       </div>
-      <div class="hero-visual" aria-label="Примеры интерфейса">
-        <figure class="shot shot-phone">
-          <img src="assets/phone-onboarding.png" alt="Volna на телефоне: выбор стиля и анимаций" width="412" height="915" loading="eager" />
-        </figure>
-        <figure class="shot shot-pc">
-          <img src="assets/desktop-chat.png" alt="Volna на ПК: три панели и переписка" width="1440" height="900" loading="eager" />
-        </figure>
+
+      <div class="phone-wrap" aria-label="Превью мессенджера Волна">
+        <div class="phone-glow" aria-hidden="true"></div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-status"><span>9:41</span><span class="phone-notch"></span><span>● ● ●</span></div>
+            <div class="app-head"><h2>Чаты</h2><span class="avatar av-g">В</span></div>
+            <div class="tabs" aria-label="Вкладки"><span class="tab active">Все</span><span class="tab">Новые</span><span class="tab">Каналы</span></div>
+            <div class="chat-list">
+              <article class="chat-row">
+                <span class="avatar av-a">А</span>
+                <div class="chat-meta"><div class="chat-top"><b>Анна</b><time>19:40</time></div><p>в сети · ответила сейчас</p></div>
+                <span class="unread">3</span>
+              </article>
+              <article class="chat-row">
+                <span class="avatar av-m">М</span>
+                <div class="chat-meta"><div class="chat-top"><b>Максим</b><time>19:31</time></div><p>голосовое · 0:14</p></div>
+                <span class="checks">✓✓</span>
+              </article>
+              <article class="chat-row">
+                <span class="avatar av-c">В</span>
+                <div class="chat-meta"><div class="chat-top"><b>Канал Волна</b><time>18:55</time></div><p>новости и обновления</p></div>
+                <span class="unread">12</span>
+              </article>
+              <article class="chat-row">
+                <span class="avatar av-w">Р</span>
+                <div class="chat-meta"><div class="chat-top"><b>Работа</b><time>17:08</time></div><p>печатает...</p></div>
+                <span class="typing"><i></i><i></i><i></i></span>
+              </article>
+              <article class="chat-row muted">
+                <span class="avatar av-l">Л</span>
+                <div class="chat-meta"><div class="chat-top"><b>Лиза</b><time>вчера</time></div><p>фото и файлы без сложностей</p></div>
+              </article>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="features" aria-labelledby="features-title">
-      <p class="eyebrow">Функции</p>
-      <h2 id="features-title">Современный мессенджер без лишнего.</h2>
-      <div class="features-grid">
-        <article><b>Секретные чаты</b><p>ECDH P-256 + AES-GCM-256, keyring PBKDF2-SHA256 · 210 000, Safety Numbers, Key ID, одобрение второго участника, никакого plaintext fallback.</p></article>
-        <article><b>Обычный E2EE</b><p>Личные сообщения, правки и ответы шифруются на клиенте; сервер хранит только шифротекст.</p></article>
-        <article><b>Приватность</b><p>Скрывать онлайн, последнее посещение, индикатор набора и прочтение. Минимальный сбор данных.</p></article>
-        <article><b>Голосовые звонки</b><p>WebRTC 1:1, mute, динамик, история звонков, статусы. TURN можно добавить для сложных сетей.</p></article>
-        <article><b>Статусы</b><p>В сети, последнее посещение, «печатает», прочитано, реакции, edited, звонки.</p></article>
-        <article><b>Группы + каналы</b><p>Групповые чаты, каналы для публикаций, владельцы/админы, участники, бейджи непрочитанного.</p></article>
-        <article><b>Медиа</b><p>Фото, файлы, голосовые, вложения с размером и скачиванием. Secret chat — текстовый режим.</p></article>
-        <article><b>Профиль</b><p>Имя, ник, био, цвет аватара, эмодзи-иконка, сервер, тема, онбординг, смена сервера.</p></article>
+    <section class="section" id="about">
+      <p class="eyebrow">О приложении</p>
+      <h2>Всё для общения. Ничего лишнего.</h2>
+      <div class="feature-grid">
+        <article><b>Звонки</b><p>Быстрые голосовые звонки, mute, динамик, статусы.</p></article>
+        <article><b>Медиа</b><p>Фото, файлы, голосовые сообщения и вложения.</p></article>
+        <article><b>Группы + каналы</b><p>Чаты для друзей, команд и публичных публикаций.</p></article>
+        <article><b>Профиль</b><p>Аватар, эмодзи, био, сервер, тёмная + светлая тема.</p></article>
       </div>
     </section>
 
-    <section class="section platforms" id="platforms" aria-labelledby="platforms-title">
-      <div>
-        <p class="eyebrow">Платформы</p>
-        <h2 id="platforms-title">Телефон + ПК.</h2>
-        <p class="muted">Адаптивный интерфейс: слева узкий рельс, список чатов, постоянная переписка на ПК; на мобильных — нижняя навигация, компактные списки, кнопка-карандаш.</p>
-      </div>
-      <div class="platform-grid">
-        <article><h3>Android</h3><p>APK debug-сборка. Укажите адрес сервера. Минимальный запуск + производительность.</p><a class="btn btn-primary" href="assets/app-debug.apk" download="Volna.apk">Скачать APK</a></article>
-        <article><h3>ПК / Web</h3><p>Откройте веб-версию. Клавиши: Ctrl+K поиск, Esc закрыть, Ctrl+, профиль.</p><a class="btn btn-ghost" href="/">Перейти в веб-версию</a></article>
-      </div>
-    </section>
-
-    <section class="section" id="privacy" aria-labelledby="privacy-title">
+    <section class="section" id="security">
       <p class="eyebrow">Безопасность</p>
-      <h2 id="privacy-title">Меньше данных. Сильнее криптография.</h2>
-      <ul class="check-list">
-        <li>Приватные ключи не покидают устройство; сервер видит публичные ключи.</li>
-        <li>Мастер-пароль защищает secret keyring на клиенте; восстановление без пароля невозможно.</li>
-        <li>CSP/security headers, CORS allowlist, rate limits, brute-force lockout, upload allowlist, sandbox, WS origin/payload checks.</li>
-        <li>Safety Numbers для ручной сверки ключей; предупреждение при смене ключа собеседника.</li>
+      <h2>Приватность по умолчанию.</h2>
+      <ul class="checks-list">
+        <li>E2EE для личных чатов; secret chat с master password + Safety Numbers.</li>
+        <li>Минимальный сбор данных; фильтры онлайн, последнего визита, «печатает», прочтения.</li>
+        <li>CSP, security headers, rate limits, brute-force lockout, safe uploads, WS checks.</li>
       </ul>
-    </section>
-
-    <section class="section faq" id="faq" aria-labelledby="faq-title">
-      <p class="eyebrow">FAQ</p>
-      <h2 id="faq-title">Частые вопросы</h2>
-      <details><summary>Как скачать APK?</summary><p>Нажмите «Скачать APK». Разрешите установку из неизвестных источников, если Android попросит. Это debug-сборка.</p></details>
-      <details><summary>Какая веб-версия?</summary><p>«Перейти в веб-версию» открывает Volna в браузере; для ПК лучше широкий экран.</p></details>
-      <details><summary>Где сервер?</summary><p>Локально `node server/index.js`, или ваш VPS + Caddy + TLS + WSS. alwaysdata Free блокирует WS upgrade в тесте; полноценный realtime нужен VPS/CF Tunnel.</p></details>
-      <details><summary>Коды подтверждения</summary><p>В production код идёт на e-mail через msmtp/SMTP. SMS для +7 нужно подключить SMS-провайдера.</p></details>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>Volna · минимально. быстро. приватно.</span>
-    <a href="/landing">Сайт</a><a href="/">Веб-версия</a><a href="assets/app-debug.apk" download="Volna.apk">APK</a>
+    <span>Волна · быстро. чисто. лично.</span><a href="/app">Веб-версия</a><a href="/downloads/volna.apk" download="volna.apk">APK</a>
   </footer>
+
+  <div class="qr-popup" id="qrPopup" hidden>
+    <div class="qr-popup-inner" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+      <button class="qr-close" id="qrClose" type="button" aria-label="Закрыть">×</button>
+      <h3 id="qrTitle">Скачать APK на телефон</h3>
+      <p>Наведите камеру телефона на QR-код.</p>
+      <img id="qrImage" alt="QR-код для скачивания APK Волны" width="220" height="220" />
+      <a id="qrLink" href="/downloads/volna.apk" download="volna.apk">Или скачать здесь</a>
+    </div>
+  </div>
 </body>
 </html>

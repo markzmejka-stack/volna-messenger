@@ -37,7 +37,7 @@ async function shotTheme(t) {
   });
   await authCtx.addInitScript((theme) => localStorage.setItem('volna.theme', theme), t.id);
   const authPage = await authCtx.newPage();
-  await authPage.goto(BASE, { waitUntil: 'networkidle' });
+  await authPage.goto(BASE + '/app', { waitUntil: 'networkidle' });
   await authPage.waitForSelector('#identInput');
   await authPage.waitForTimeout(350);
   await authPage.screenshot({ path: path.join(OUT, `${t.id}-auth.png`) });
@@ -55,7 +55,7 @@ async function shotTheme(t) {
     localStorage.setItem('volna.onboarded', '1');
   }, [me.token, me.user, t.id]);
   const page = await ctx.newPage();
-  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await page.goto(BASE + '/app', { waitUntil: 'networkidle' });
   await page.waitForSelector('#appScreen:not([hidden])');
   await page.waitForTimeout(900);
   await page.screenshot({ path: path.join(OUT, `${t.id}-chats.png`) });
